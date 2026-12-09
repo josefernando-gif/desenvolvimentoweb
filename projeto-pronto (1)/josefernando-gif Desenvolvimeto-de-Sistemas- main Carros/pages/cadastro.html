@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastrar Veículo</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Cadastro de Veículos</h1>
+    <p>Preencha os dados pela Tabela FIPE ou cadastre manualmente</p>
+</header>
+
+<main class="container">
+
+    <h2 id="titulo-form">Novo veículo</h2>
+
+    <div id="aviso-protocolo" class="status erro" style="display:none"></div>
+
+    <form id="form-cadastro" novalidate>
+
+        <div class="modo-toggle">
+            <label class="checkbox-label" for="modo-manual">
+                <input type="checkbox" id="modo-manual">
+                <span>Cadastrar manualmente (sem consulta FIPE)</span>
+            </label>
+        </div>
+
+        <div id="secao-fipe">
+            <label for="marca">Marca</label>
+            <select id="marca">
+                <option value="">Carregando marcas...</option>
+            </select>
+
+            <label for="modelo">Modelo</label>
+            <select id="modelo" disabled>
+                <option value="">Selecione a marca</option>
+            </select>
+
+            <label for="ano">Ano / Modelo</label>
+            <select id="ano" disabled>
+                <option value="">Selecione o modelo</option>
+            </select>
+        </div>
+
+        <div id="secao-manual" style="display:none">
+            <label for="marca-manual">Marca *</label>
+            <input type="text" id="marca-manual" maxlength="60" placeholder="Ex: Volkswagen">
+
+            <label for="modelo-manual">Modelo *</label>
+            <input type="text" id="modelo-manual" maxlength="80" placeholder="Ex: Gol 1.6 MSI">
+
+            <div class="grid-2">
+                <div>
+                    <label for="ano-manual">Ano / Modelo *</label>
+                    <input type="text" id="ano-manual" maxlength="30" placeholder="Ex: 2020 Gasolina">
+                </div>
+                <div>
+                    <label for="combustivel-manual">Combustível</label>
+                    <select id="combustivel-manual">
+                        <option value="Flex">Flex</option>
+                        <option value="Gasolina">Gasolina</option>
+                        <option value="Etanol">Etanol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Híbrido">Híbrido</option>
+                        <option value="Elétrico">Elétrico</option>
+                        <option value="GNV">GNV</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="preco-manual">Valor do veículo (R$)</label>
+            <input type="text" id="preco-manual" maxlength="30" placeholder="Ex: 52000 ou R$ 52.000,00">
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <label for="placa">Placa</label>
+                <input type="text" id="placa" maxlength="8" placeholder="Ex: ABC-1D23">
+            </div>
+            <div>
+                <label for="cor">Cor</label>
+                <input type="text" id="cor" maxlength="40" placeholder="Ex: Prata">
+            </div>
+        </div>
+
+        <label for="km">Quilometragem</label>
+        <input type="number" id="km" min="0" step="1" placeholder="Ex: 45000">
+
+        <label for="observacoes">Observações</label>
+        <input type="text" id="observacoes" maxlength="300" placeholder="Informações adicionais">
+
+        <section class="secao-fotos" aria-labelledby="titulo-fotos">
+            <h3 id="titulo-fotos">Fotos reais do veículo</h3>
+            <p>As imagens enviadas ficam salvas junto ao cadastro e são exibidas na página inicial.</p>
+
+            <label for="fotos-exterior">Fotos externas para visualização 360° *</label>
+            <input type="file" id="fotos-exterior" accept="image/jpeg,image/png,image/webp" multiple required>
+            <small>Selecione de 8 a 24 fotos do exterior, em sequência ao redor do carro. Arraste a imagem na vitrine para girar.</small>
+
+            <label for="fotos-interior">Fotos internas para visualização 360° *</label>
+            <input type="file" id="fotos-interior" accept="image/jpeg,image/png,image/webp" multiple required>
+            <small>Selecione de 8 a 24 fotos do interior, em sequência ao redor da cabine.</small>
+
+            <label for="fotos-motor">Fotos do motor e do capô aberto (opcional)</label>
+            <input type="file" id="fotos-motor" accept="image/jpeg,image/png,image/webp" multiple>
+            <small>Se enviar, selecione de 8 a 24 ângulos do motor com o capô aberto.</small>
+
+            <label for="fotos-porta-malas">Fotos do porta-malas aberto (opcional)</label>
+            <input type="file" id="fotos-porta-malas" accept="image/jpeg,image/png,image/webp" multiple>
+            <small>Se enviar, selecione de 8 a 24 ângulos do porta-malas aberto.</small>
+        </section>
+
+        <button type="button" id="consultar">Consultar preço FIPE</button>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="preco" id="preco">R$ 0,00</div>
+        <div id="detalhes-fipe" class="detalhes-fipe" style="display:none"></div>
+
+        <button type="submit" id="cadastrar">Cadastrar veículo e publicar na vitrine</button>
+
+    </form>
+
+    <a class="botao secundario" href="veiculos.html">Veículos cadastrados</a>
+    <a class="botao secundario" href="../index.html">Voltar ao início</a>
+
+</main>
+
+<script>
+if (window.location.protocol === "file:") {
+    const aviso = document.getElementById("aviso-protocolo");
+    aviso.style.display = "block";
+    aviso.textContent = "Este projeto usa módulos JavaScript (ES Modules). Abra usando um servidor local (ex.: Live Server ou 'python -m http.server') para carregar a FIPE e salvar veículos.";
+}
+</script>
+<script type="module" src="../js/cadastro.js"></script>
+
+</body>
+</html>

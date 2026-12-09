@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Encontre carros em destaque e consulte seus preços de referência na Tabela FIPE.">
+    <title>AutoVitrine | Encontre seu próximo carro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-vitrine">
+    <header class="topo-vitrine">
+        <a class="marca-vitrine" href="index.html" aria-label="AutoVitrine, página inicial">
+            <span class="marca-icone" aria-hidden="true">A</span>
+            <span>Auto<span>Vitrine</span></span>
+        </a>
+        <nav class="acoes-topo" aria-label="Navegação principal">
+            <a href="pages/veiculos.html">Meus veículos</a>
+            <a class="botao-cadastrar" href="pages/cadastro.html">＋ Cadastrar veículo</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner-vitrine">
+            <div class="banner-conteudo">
+                <span class="etiqueta-banner">SEU PRÓXIMO CARRO ESTÁ AQUI</span>
+                <h1>Encontre o carro<br>que combina com você.</h1>
+                <p>Explore modelos em destaque e confira o preço de referência da Tabela FIPE.</p>
+                <a class="botao-banner" href="#catalogo">Explorar carros <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="banner-imagem" role="img" aria-label="Carro esportivo em uma estrada ao pôr do sol"></div>
+        </section>
+
+        <section class="catalogo-vitrine" id="catalogo">
+            <div class="titulo-catalogo">
+                <div>
+                            <span class="sobretitulo">VITRINE DE VEÍCULOS</span>
+                            <h2>Veículos cadastrados</h2>
+                            <p>Os veículos salvos no cadastro aparecem aqui com as fotos e os valores registrados.</p>
+                </div>
+                <a class="link-cadastro" href="pages/cadastro.html">＋ Cadastrar veículo</a>
+            </div>
+
+            <div class="filtros-vitrine">
+                <label class="busca-vitrine">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="busca-carros" type="search" placeholder="Buscar por marca ou modelo" autocomplete="off">
+                </label>
+                <div class="categorias-vitrine" role="group" aria-label="Filtrar por categoria">
+                    <button class="filtro-categoria ativo" type="button" data-categoria="Todos" aria-pressed="true">Todos</button>
+                    <button class="filtro-categoria" type="button" data-categoria="SUV" aria-pressed="false">SUV</button>
+                    <button class="filtro-categoria" type="button" data-categoria="Sedã" aria-pressed="false">Sedãs</button>
+                    <button class="filtro-categoria" type="button" data-categoria="Hatch" aria-pressed="false">Hatches</button>
+                </div>
+            </div>
+
+            <p id="status-catalogo" class="status-catalogo" role="status" aria-live="polite">Carregando veículos cadastrados...</p>
+            <div id="grade-carros" class="grade-carros"></div>
+            <p id="sem-resultados" class="sem-resultados" hidden>Nenhum veículo corresponde à busca ou categoria selecionada.</p>
+            <div id="catalogo-vazio" class="catalogo-vazio" hidden>
+                <h3>Sua vitrine ainda está vazia</h3>
+                <p>Cadastre um veículo com fotos externas e internas para ele aparecer aqui.</p>
+                <a class="botao-cadastrar" href="pages/cadastro.html">＋ Cadastrar primeiro veículo</a>
+            </div>
+            <p class="nota-fipe">Fotos e visualização 360° são as imagens fornecidas no cadastro do veículo. Preços FIPE refletem o valor registrado na data da consulta.</p>
+        </section>
+
+        <section class="catalogo-vitrine catalogo-fipe" id="catalogo-fipe">
+            <div class="titulo-catalogo">
+                <div>
+                    <span class="sobretitulo">CATÁLOGO NACIONAL</span>
+                    <h2>Explore marcas e modelos da FIPE</h2>
+                    <p>Todos os modelos de carros listados pela FIPE, com preço de referência e fotos reais públicas quando encontradas.</p>
+                </div>
+            </div>
+            <div class="filtros-vitrine filtros-fipe">
+                <label class="busca-vitrine">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="busca-catalogo-fipe" type="search" placeholder="Buscar marca ou modelo" autocomplete="off">
+                </label>
+                <label class="seletor-marca-fipe">
+                    Marca
+                    <select id="marca-catalogo-fipe" aria-label="Filtrar catálogo por marca">
+                        <option value="todas">Carregando todas as marcas...</option>
+                    </select>
+                </label>
+                <button id="carregar-todas-marcas" class="botao-todas-marcas" type="button">Recarregar catálogo completo</button>
+            </div>
+            <p id="status-catalogo-fipe" class="status-catalogo" role="status" aria-live="polite">Carregando todas as marcas e modelos FIPE...</p>
+            <div id="grade-catalogo-fipe" class="grade-carros"></div>
+            <p id="sem-modelos-fipe" class="sem-resultados" hidden>Nenhum modelo corresponde à busca.</p>
+            <div class="paginacao-fipe">
+                <button id="pagina-fipe-anterior" class="botao-pagina-fipe" type="button" disabled>← Anterior</button>
+                <span id="pagina-fipe-status" aria-live="polite"></span>
+                <button id="pagina-fipe-proxima" class="botao-pagina-fipe" type="button" disabled>Próxima →</button>
+            </div>
+            <p class="nota-fipe">A lista e os preços vêm da API FIPE. As fotos são buscadas no Wikimedia Commons, uma fonte pública — não existe uma API aberta única que reúna todas as concessionárias. Uma foto pode ser de outro ano ou versão e é identificada como referência, com crédito e licença. Fotos públicas avulsas não fornecem um modelo 360° nem permitem abrir capô ou portas; para isso, o veículo precisa de sequências de imagens próprias ou de um modelo 3D interativo compatível.</p>
+        </section>
+    </main>
+
+    <footer class="rodape-vitrine">
+        <a class="marca-vitrine" href="index.html"><span class="marca-icone" aria-hidden="true">A</span><span>Auto<span>Vitrine</span></span></a>
+        <p>Consulte, compare e encontre seu próximo veículo.</p>
+    </footer>
+
+    <div id="modal-veiculo" class="modal modal-oculto" role="dialog" aria-modal="true" aria-labelledby="modal-veiculo-titulo">
+        <div class="modal-conteudo modal-galeria-veiculo">
+            <button type="button" id="fechar-galeria" class="fechar" aria-label="Fechar visualização">✕</button>
+            <h3 id="modal-veiculo-titulo">Fotos do veículo</h3>
+            <div class="abas-fotos" role="group" aria-label="Escolha a parte do veículo">
+                <button type="button" class="aba-foto ativo" data-tipo="exterior" aria-pressed="true">Exterior 360°</button>
+                <button type="button" class="aba-foto" data-tipo="interior" aria-pressed="false">Interior 360°</button>
+                <button type="button" class="aba-foto" data-tipo="motor" aria-pressed="false">Motor/capô aberto</button>
+                <button type="button" class="aba-foto" data-tipo="porta-malas" aria-pressed="false">Porta-malas aberto</button>
+            </div>
+            <div id="visualizador-galeria"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/catalogo.js"></script>
+    <script type="module" src="js/catalogo-fipe.js"></script>
+</body>
+</html>

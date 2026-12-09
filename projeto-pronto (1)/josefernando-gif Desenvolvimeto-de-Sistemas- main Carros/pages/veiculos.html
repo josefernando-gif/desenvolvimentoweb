@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veículos Cadastrados</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Veículos Cadastrados</h1>
+    <p>Gerencie sua frota, atualize preços FIPE e visualize em 360°</p>
+</header>
+
+<main class="container">
+
+    <h2>Minha lista de carros</h2>
+
+    <div id="aviso-protocolo" class="status erro" style="display:none"></div>
+
+    <input type="search" id="filtro" placeholder="Filtrar por marca, modelo, ano ou placa...">
+
+    <div id="resumo-lista" class="status"></div>
+    <div id="feedback-lista" class="status" role="status" aria-live="polite"></div>
+
+    <div id="lista"></div>
+
+    <a class="botao" href="cadastro.html">Adicionar veículo</a>
+    <a class="botao secundario" href="../index.html">Voltar ao início</a>
+
+</main>
+
+<!-- Modal do visualizador 360° -->
+<div id="modal-360" class="modal modal-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-360">
+    <div class="modal-conteudo">
+        <button type="button" id="fechar-360" class="fechar" aria-label="Fechar">✕</button>
+        <h3 id="titulo-360">Visualização 360° do veículo</h3>
+        <div id="canvas-360"></div>
+        <p class="aviso">Arraste a imagem ou use as setas para mudar o ângulo.</p>
+    </div>
+</div>
+
+<!-- Modal de edição -->
+<div id="modal-editar" class="modal modal-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-editar">
+    <div class="modal-conteudo modal-pequeno">
+        <button type="button" id="fechar-editar" class="fechar" aria-label="Fechar">✕</button>
+        <h3 id="titulo-editar">Editar dados do veículo</h3>
+        <p id="editar-subtitulo" class="status"></p>
+
+        <form id="form-editar" novalidate>
+            <div class="grid-2">
+                <div>
+                    <label for="editar-placa">Placa</label>
+                    <input type="text" id="editar-placa" maxlength="8" placeholder="Ex: ABC-1D23">
+                </div>
+                <div>
+                    <label for="editar-cor">Cor</label>
+                    <input type="text" id="editar-cor" maxlength="40" placeholder="Ex: Prata">
+                </div>
+            </div>
+
+            <label for="editar-km">Quilometragem (km)</label>
+            <input type="number" id="editar-km" min="0" step="1" placeholder="Ex: 45000">
+
+            <div id="editar-campos-manuais" style="display:none">
+                <div class="grid-2">
+                    <div>
+                        <label for="editar-combustivel">Combustível</label>
+                        <select id="editar-combustivel">
+                            <option value="Flex">Flex</option>
+                            <option value="Gasolina">Gasolina</option>
+                            <option value="Etanol">Etanol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="Elétrico">Elétrico</option>
+                            <option value="GNV">GNV</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editar-preco">Valor (R$)</label>
+                        <input type="text" id="editar-preco" maxlength="30" placeholder="Ex: R$ 52.000,00">
+                    </div>
+                </div>
+            </div>
+
+            <label for="editar-observacoes">Observações</label>
+            <input type="text" id="editar-observacoes" maxlength="300" placeholder="Informações adicionais">
+
+            <section class="secao-fotos" aria-labelledby="editar-titulo-fotos">
+                <h3 id="editar-titulo-fotos">Fotos 360°</h3>
+                <p id="editar-fotos-atual">Selecione novas fotos para adicionar ou substituir as atuais.</p>
+                <label for="editar-fotos-exterior">Novas fotos do exterior</label>
+                <input type="file" id="editar-fotos-exterior" accept="image/jpeg,image/png,image/webp" multiple>
+                <small>Deixe vazio para manter as fotos atuais; se selecionar, envie pelo menos 8.</small>
+                <label for="editar-fotos-interior">Novas fotos do interior</label>
+                <input type="file" id="editar-fotos-interior" accept="image/jpeg,image/png,image/webp" multiple>
+                <small>Selecione pelo menos 8 fotos para substituir as imagens internas atuais.</small>
+                <label for="editar-fotos-motor">Novas fotos do motor com capô aberto</label>
+                <input type="file" id="editar-fotos-motor" accept="image/jpeg,image/png,image/webp" multiple>
+                <small>Opcional. Envie pelo menos 8 fotos para adicionar ou substituir esta sequência.</small>
+                <label for="editar-fotos-porta-malas">Novas fotos do porta-malas aberto</label>
+                <input type="file" id="editar-fotos-porta-malas" accept="image/jpeg,image/png,image/webp" multiple>
+                <small>Opcional. Envie pelo menos 8 fotos para adicionar ou substituir esta sequência.</small>
+            </section>
+
+            <div id="editar-status" class="status" role="status" aria-live="polite"></div>
+
+            <button type="submit" id="salvar-edicao">Salvar alterações</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de histórico de preços -->
+<div id="modal-historico" class="modal modal-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-historico">
+    <div class="modal-conteudo modal-pequeno">
+        <button type="button" id="fechar-historico" class="fechar" aria-label="Fechar">✕</button>
+        <h3 id="titulo-historico">Histórico de preços</h3>
+        <p id="historico-subtitulo" class="status"></p>
+        <div id="historico-conteudo" class="historico-lista"></div>
+    </div>
+</div>
+
+<script>
+if (window.location.protocol === "file:") {
+    const aviso = document.getElementById("aviso-protocolo");
+    aviso.style.display = "block";
+    aviso.textContent = "Este projeto usa módulos JavaScript (ES Modules). Abra usando um servidor local (ex.: Live Server ou 'python -m http.server') para listar e gerenciar os veículos.";
+}
+</script>
+<script type="module" src="../js/veiculos.js"></script>
+
+</body>
+</html>
